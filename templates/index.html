@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card shadow">
+      <div class="card-body">
+        <div class="d-flex align-items-center gap-2 mb-3">
+          <div id="loading" class="spinner-border d-none" role="status"></div>
+          <button id="btn" class="btn btn-primary">Get Quote</button>
+        </div>
+        <blockquote class="blockquote mb-0">
+          <p id="quote">Click to get an inspiring quote.</p>
+        </blockquote>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const btn = document.getElementById('btn');
+const quote = document.getElementById('quote');
+const loading = document.getElementById('loading');
+
+async function getQuote() {
+  loading.classList.remove('d-none');
+  try {
+    const res = await fetch('/api/quote');
+    const data = await res.json();
+    quote.textContent = data.quote;
+  } catch (err) {
+    quote.textContent = "❌ Failed to fetch quote!";
+  } finally {
+    loading.classList.add('d-none');
+  }
+}
+
+btn.addEventListener('click', getQuote);
+</script>
+{% endblock %}
